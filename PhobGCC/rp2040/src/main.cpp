@@ -697,6 +697,9 @@ void second_core() {
 
 		//check if we should be reporting values yet
 		if((_hardware.B || _controls.autoInit || _videoOut) && !running){
+			if (_hardware.A) {
+				_marioMode = true;
+			}
 			running=true;
 		}
 

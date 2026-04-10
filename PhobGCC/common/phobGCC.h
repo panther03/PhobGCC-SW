@@ -32,6 +32,8 @@ using std::max;
 //This is just an integer.
 #define SW_VERSION 31
 
+static bool _marioMode = false;
+
 ControlConfig _controls{
 	.aRemap = 1 << A_REMAP,
 	.bRemap = 1 << B_REMAP,
@@ -731,6 +733,11 @@ void applyRemaps(const ControlConfig &controls, const Buttons &hardware, Buttons
 	btn.X  = (source & controls.xRemap) != 0;
 	btn.Y  = (source & controls.yRemap) != 0;
 	btn.Z  = (source & controls.zRemap) != 0;
+
+	if (_marioMode) {
+		btn.R = hardware.Z;
+		btn.Z = 0;
+	}
 }
 
 void remapAdvance(int &step, ControlConfig &controls, Buttons &hardware, Buttons &btn) {
